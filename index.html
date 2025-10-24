@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meus Links da Sorte</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0; padding:0;
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    transition: background-image 0.5s ease;
+}
+h1 {
+    font-size:3rem;
+    text-align:center;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.7);
+    margin:1rem 0;
+}
+h1 .emoji {
+    font-size:4rem;
+    animation: wiggle 1.5s infinite;
+    display:inline-block;
+    margin-left:0.5rem;
+}
+@keyframes wiggle {
+    0%,100%{transform:rotate(0);}
+    25%{transform:rotate(-15deg);}
+    75%{transform:rotate(15deg);}
+}
+#links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    width:95%;
+}
+.link-item {
+    background:rgba(0,0,0,0.6);
+    border-radius:10px;
+    border:2px solid #ff00de;
+    padding:6px;
+    width:180px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+.link-thumb {
+    width:100%;
+    height:100px;
+    object-fit:cover;
+    border-radius:6px;
+    margin-bottom:6px;
+    background:#111;
+}
+.link-info {
+    text-align:center;
+}
+.link-name {
+    font-weight:bold;
+    font-size:1rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:4px;
+}
+.link-name .emoji {
+    font-size:1.5rem;
+    margin-left:5px;
+    animation: wiggle 1.5s infinite;
+}
+.link-btn {
+    padding:5px 10px;
+    border-radius:20px;
+    background:linear-gradient(45deg,#ff00de,#00bfff);
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:background 0.3s;
+}
+.link-btn:hover {
+    background:linear-gradient(45deg,#00bfff,#ff00de);
+}
+.link-number {
+    font-weight:bold;
+    margin-bottom:3px;
+    animation: fadeInUp 0.5s ease forwards;
+}
+@keyframes fadeInUp {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+footer {
+    margin:2rem 0;
+    font-size:1rem;
+    color:#ffb3ff;
+}
+</style>
+</head>
+<body>
+<h1>Meus Links da Sorte <span class="emoji">🎰</span></h1>
+<div id="links"></div>
+<footer>Criador: D-Jota</footer>
+
+<script>
+const links = [
+  {name:"FUN1977 Online Slots", url:"https://211.43.149.87:5001/?id=764732857"},
+  {name:"915bet", url:"https://www.915bet.win/?id=394412187"},
+  {name:"211.43.149.106", url:"https://211.43.149.106:5002/?id=834278579"},
+  {name:"win2220055", url:"https://www.win2220055.com/?id=420291577"},
+  {name:"211.43.149.60", url:"https://211.43.149.60/?id=36801013"},
+  {name:"211.43.149.57", url:"https://211.43.149.57:5001/?id=61124016"},
+  {name:"bet58533", url:"https://bet58533.com/?id=359912099"},
+  {name:"2abet22", url:"https://www.2abet22.com/?id=568810235"},
+  {name:"211.43.149.71", url:"https://211.43.149.71:5001/?id=800667337"},
+  {name:"211.43.149.104", url:"https://211.43.149.104:5002/?id=925046931"},
+  {name:"22abet.net", url:"https://www.22abet.net/?id=539943336"},
+  {name:"140.150.32.26", url:"https://140.150.32.26:5001/?id=827024707"},
+  {name:"121bet25", url:"https://www.121bet25.com/?id=482621028"},
+  {name:"bet55988", url:"https://bet55988.com/?id=367231209"},
+  {name:"211.43.149.86", url:"https://211.43.149.86:5001/?id=910275686"},
+  {name:"140.150.32.8", url:"https://140.150.32.8:5001/?id=684191044"},
+  {name:"535bet.fun", url:"https://www.535bet.fun/?id=126331154"},
+  {name:"211.43.149.61", url:"https://211.43.149.61/?id=95406872"},
+  {name:"775kg", url:"https://775kg.com/?id=220314041"},
+  {name:"40pmbet.cc", url:"https://40pmbet.cc/?id=224031828"}
+  // Adicione todos os outros links aqui, seguindo o mesmo padrão
+];
+
+const linksContainer = document.getElementById('links');
+const emojis = ['🤑','🎰','💸','🪙','💵','🎲','🍀','💎','🥇','🔥'];
+let emojiIndex = 0;
+
+// Função para criar link com segurança
+function criarLink(link,i){
+    const linkItem = document.createElement('div');
+    linkItem.className='link-item';
+
+    const number = document.createElement('div');
+    number.className='link-number';
+    number.textContent = `#${i+1}`;
+    linkItem.appendChild(number);
+
+    const img = document.createElement('img');
+    img.className='link-thumb';
+    img.src='https://via.placeholder.com/180x100/111/fff?text=Carregando...';
+    linkItem.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className='link-info';
+
+    const title = document.createElement('div');
+    title.className='link-name';
+    title.textContent = link.name;
+
+    const emoji = document.createElement('span');
+    emoji.className='emoji';
+    emoji.textContent = emojis[emojiIndex % emojis.length];
+    emojiIndex++;
+    title.appendChild(emoji);
+
+    const btn = document.createElement('a');
+    btn.className='link-btn';
+    btn.href=link.url;
+    btn.target='_blank';
+    btn.textContent='Clica Aqui';
+
+    info.appendChild(title);
+    info.appendChild(btn);
+    linkItem.appendChild(info);
+    linksContainer.appendChild(linkItem);
+
+    // Microlink com fallback seguro
+    fetch('https://api.microlink.io/?url='+encodeURIComponent(link.url))
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.status==='success' && data.data.image && data.data.image.url){
+            img.src=data.data.image.url;
+        } else {
+            img.src='https://via.placeholder.com/180x100/222/fff?text=Sem+Imagem';
+        }
+    }).catch(err=>{
+        img.src='https://via.placeholder.com/180x100/222/fff?text=Erro';
+    });
+}
+
+// Cria todos os links
+links.forEach((link,i)=> criarLink(link,i));
+
+// Background rápido usando miniaturas
+function criarBackgroundRapido(){
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const width = 1200;
+    const height = 800;
+    canvas.width = width;
+    canvas.height = height;
+
+    let loadedImages=0;
+    const imgs=[];
+    links.forEach(link=>{
+        const img = new Image();
+        img.crossOrigin="anonymous";
+        img.src='https://api.microlink.io/?url='+encodeURIComponent(link.url)+'&s=100'; // miniatura para velocidade
+        img.onload = ()=>{
+            imgs.push(img);
+            loadedImages++;
+            if(loadedImages===links.length){
+                const cols = Math.ceil(Math.sqrt(imgs.length));
+                const rows = Math.ceil(imgs.length/cols);
+                const w = width/cols;
+                const h = height/rows;
+                imgs.forEach((im,idx)=>{
+                    const x = (idx%cols)*w;
+                    const y = Math.floor(idx/cols)*h;
+                    ctx.drawImage(im,x,y,w,h);
+                });
+                document.body.style.backgroundImage = `url(${canvas.toDataURL()})`;
+            }
+        };
+        img.onerror=()=>{ loadedImages++; };
+    });
+}
+criarBackgroundRapido();
+</script>
+</body>
+</html>
